@@ -1,0 +1,27 @@
+\subsection{Análisis}
+
+Cuerpo principal del informe: metodología aplicada, datos levantados y su
+interpretación. Es la sección que más crece, por eso conviene partirla en
+varios archivos dentro de \texttt{chapters/05-desarrollo/}.
+
+\subsubsection{Tablas}
+
+Las tablas viven en archivos separados dentro de \texttt{tables/} y se traen
+con \verb|\input|. El cuadro \ref{tab:ejemplo} resume la estructura del
+proyecto.
+
+\input{tables/ejemplo-tabla}
+
+\subsubsection{Figuras}
+
+Las imágenes van en \texttt{figures/} y se referencian solo por nombre de
+archivo, sin ruta, porque \verb|\graphicspath| ya apunta ahí. A diferencia de
+las tablas, el caption de una figura va \emph{abajo}, como en la figura
+\ref{fig:ejemplo}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.35\textwidth]{ejemplo-figura}
+  \caption{Figura de ejemplo. Reemplazar por el material gráfico del informe.}
+  \label{fig:ejemplo}
+\end{figure}

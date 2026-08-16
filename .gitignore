@@ -1,0 +1,5 @@
+# Auxiliares de compilación
+build/
+
+# PDFs generados en la raíz (el PDF final se regenera con ./compilar.sh)
+/*.pdf

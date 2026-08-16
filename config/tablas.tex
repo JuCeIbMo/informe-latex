@@ -1,0 +1,26 @@
+% config/tablas.tex
+% Estilo estándar de tablas para la plantilla: estilo booktabs académico
+% (sin líneas verticales, solo reglas horizontales toprule/midrule/bottomrule),
+% encabezado en negrita sin sombreado, y caption arriba de la tabla (formato
+% APA). Para reusar la plantilla no hace falta tocar este archivo: solo
+% seguir el patrón de ejemplo en los capítulos.
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+
+\captionsetup[table]{position=top, labelfont=bf, skip=6pt}
+
+% Texto en negrita para una celda de encabezado.
+\newcommand{\encabezadoTabla}[1]{\bfseries #1}
+
+% Entorno estándar de tabla: envuelve tabular con toprule/bottomrule para
+% que el estilo (reglas, column spec sin barras) se defina una sola vez
+% acá. Uso: \begin{tablaEstandar}{colspec} filas... (con \midrule entre
+% encabezado y cuerpo) \end{tablaEstandar}, dentro de un table normal.
+\newenvironment{tablaEstandar}[1]{%
+  \begin{tabular}{#1}
+  \toprule
+}{%
+  \bottomrule
+  \end{tabular}
+}

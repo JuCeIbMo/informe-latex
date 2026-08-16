@@ -1,0 +1,20 @@
+% Ejemplo de tabla de la plantilla.
+% Patron a seguir: caption ARRIBA, label, entorno tablaEstandar (no tabular
+% directo), sin barras verticales, \midrule entre encabezado y cuerpo.
+% \toprule y \bottomrule los pone tablaEstandar: no los repitas aca.
+\begin{table}[H]
+  \centering
+  \caption{Estructura de archivos de la plantilla y responsabilidad de cada uno.}
+  \label{tab:ejemplo}
+  \begin{tablaEstandar}{l p{7.2cm} l}
+    \encabezadoTabla{Archivo} & \encabezadoTabla{Responsabilidad} &
+      \encabezadoTabla{Se edita} \\
+    \midrule
+    \texttt{main.tex} & Secuencia de lectura del documento & No \\
+    \texttt{preambulo.tex} & Paquetes y estilo global & Rara vez \\
+    \texttt{config/metadata.tex} & Datos del informe y de la caratula & Siempre \\
+    \texttt{chapters/} & Contenido, un capitulo por carpeta & Siempre \\
+    \texttt{figures/} & Imagenes referenciadas sin ruta & Siempre \\
+    \texttt{tables/} & Una tabla por archivo & Siempre \\
+  \end{tablaEstandar}
+\end{table}

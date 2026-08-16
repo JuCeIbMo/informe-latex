@@ -1,0 +1,21 @@
+% config/metadata.tex
+% Datos parametrizables del documento y de la carátula.
+% Al reusar la plantilla, edita UNICAMENTE este archivo: ni caratula.tex ni
+% main.tex ni preambulo.tex llevan datos propios.
+
+\newcommand{\universidad}{Universidad Privada\\Domingo Savio}
+\newcommand{\facultad}{Facultad de Ingeniería}
+\newcommand{\encabezado}{Trabajo Práctico n.\textsuperscript{o}\,1}
+\newcommand{\titulo}{Título del informe}
+\newcommand{\materia}{Nombre de la materia}
+\newcommand{\docente}{Ing. Nombre del Docente}
+\newcommand{\fecha}{Mes de 20xx}
+
+% Estudiantes: una linea \estudiante{...} por persona, en orden alfabético
+% por apellido. Funciona con cualquier cantidad (1, 2, 5...): la carátula
+% ajusta las filas y la etiqueta ("Estudiante:" / "Estudiantes:") sola.
+\newcommand{\estudiantes}{%
+  \estudiante{Apellido Apellido Nombre Nombre}%
+  \estudiante{Apellido Apellido Nombre Nombre}%
+  \estudiante{Apellido Apellido Nombre Nombre}%
+}

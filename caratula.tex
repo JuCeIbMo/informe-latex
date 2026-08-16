@@ -1,0 +1,58 @@
+% !TeX root = main.tex
+% Portada aislada: no agregues \documentclass, \begin{document} ni \end{document}.
+% No lleva texto propio: todos los datos vienen de config/metadata.tex.
+% Va en sans (\fuenteCaratula, definida en config/estilos.tex) para
+% contrastar con el cuerpo del documento, que va en Times.
+
+\newgeometry{top=4cm,bottom=1cm,left=2.5cm,right=1cm}
+
+\begingroup
+\fuenteCaratula
+\begin{titlepage}
+  \centering
+  \thispagestyle{empty}
+
+  \IfFileExists{figures/logo.pdf}{%
+    \includegraphics[width=0.2\textwidth]{logo}\par
+  }{%
+    \IfFileExists{figures/logo.png}{%
+      \includegraphics[width=0.2\textwidth]{logo}\par
+    }{%
+      \IfFileExists{figures/logo.jpg}{%
+        \includegraphics[width=0.2\textwidth]{logo}\par
+      }{%
+        \IfFileExists{figures/logo.jpeg}{%
+          \includegraphics[width=0.2\textwidth]{logo}\par
+        }{%
+          \vspace*{0.2\textwidth}
+        }%
+      }%
+    }%
+  }
+  \vspace{1cm}
+
+  {\bfseries\LARGE \universidad \par}
+  \vspace{0.35cm}
+  {\scshape\Large \facultad \par}
+  \vspace{1.5cm}
+  {\itshape\Large \encabezado \par}
+  \vspace{0.1cm}
+  {\bfseries\Huge \titulo \par}
+  \vspace{1.5cm}
+
+  \vspace{1cm}
+  \begin{tabular}{r l}
+    \Large\textbf{Materia:} & \Large \materia\\
+    & \\
+    \Large\textbf{Docente:} & \Large \docente\\
+    & \\
+    \filasEstudiantes
+  \end{tabular}
+  \par
+  \vspace{1cm}
+  \fecha \par
+  {\small powered by \LaTeX \par}
+\end{titlepage}
+\endgroup
+
+\restoregeometry

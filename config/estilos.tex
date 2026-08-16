@@ -1,0 +1,58 @@
+% config/estilos.tex
+% Estilos y utilidades transversales. No hace falta tocar este archivo al
+% reusar la plantilla.
+
+% --- Fuente de la caratula ---------------------------------------------
+% El cuerpo del documento va en Times (definido en preambulo.tex). La
+% caratula usa una sans (TeX Gyre Heros) para contrastar. Cambiar la
+% fuente de la caratula = cambiar solo esta macro.
+\newcommand{\fuenteCaratula}{\sffamily}
+
+% --- Lista de estudiantes de largo variable ------------------------------
+% config/metadata.tex define \estudiantes como una secuencia de
+% \estudiante{Apellido Nombre}. Aca se cuenta cuantos hay (para elegir
+% "Estudiante:" o "Estudiantes:") y se renderiza la tabla de la caratula
+% con una sola etiqueta y una fila por estudiante.
+\newcounter{numEstudiantes}
+\newcounter{filaEstudiante}
+
+% Definicion por defecto: solo cuenta. La caratula la redefine para imprimir.
+\newcommand{\estudiante}[1]{}
+
+\newcommand{\contarEstudiantes}{%
+  \setcounter{numEstudiantes}{0}%
+  \renewcommand{\estudiante}[1]{\stepcounter{numEstudiantes}}%
+  \estudiantes
+}
+
+\newcommand{\etiquetaEstudiantes}{%
+  \ifnum\value{numEstudiantes}=1 Estudiante:\else Estudiantes:\fi
+}
+
+% Imprime las filas "etiqueta & nombre" de la caratula. Debe usarse dentro
+% de un tabular de dos columnas, como ultima fila.
+%
+% Las filas se acumulan primero en \filasTL y recien despues se emiten: si
+% se emitieran sobre la marcha, el \\ de cada fila expandiria la macro
+% \estudiante siguiente al buscar su argumento opcional [ ] y se perderian
+% todas las filas menos la primera.
+\makeatletter
+\newcommand{\filasEstudiantes}{%
+  \contarEstudiantes
+  \gdef\filasTL{}%
+  \setcounter{filaEstudiante}{0}%
+  \renewcommand{\estudiante}[1]{%
+    \stepcounter{filaEstudiante}%
+    \ifnum\value{filaEstudiante}=1
+      \g@addto@macro\filasTL{\Large\textbf{\etiquetaEstudiantes}}%
+    \else
+      \g@addto@macro\filasTL{\\}%
+    \fi
+    \g@addto@macro\filasTL{& \Large}%
+    \def\@nombreTmp{##1}%
+    \expandafter\g@addto@macro\expandafter\filasTL\expandafter{\@nombreTmp}%
+  }%
+  \estudiantes
+  \filasTL
+}
+\makeatother

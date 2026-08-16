@@ -1,0 +1,68 @@
+% preambulo.tex
+% Configuracion global compartida. Unico lugar para cambios de estilo.
+% Requiere que main.tex haya hecho \input{config/metadata} ANTES que este
+% archivo: el encabezado usa \materia.
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% --- Tipografia ---------------------------------------------------------
+% Cuerpo y matematicas en Times (mathptmx: texto + math consistentes).
+% La sans (usada solo por la caratula, ver \fuenteCaratula en
+% config/estilos.tex) es TeX Gyre Heros, equivalente a Helvetica.
+\usepackage{mathptmx}
+\usepackage{tgheros}
+\renewcommand{\ttdefault}{cmtt}
+
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{csquotes}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=3cm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage[
+  style=apa,
+  sortcites=true,
+  sorting=nyt,
+  backend=biber
+]{biblatex}
+
+\input{config/estilos}
+\input{config/tablas}
+
+\graphicspath{{figures/}}
+\addbibresource{referencias.bib}
+
+% Tamanos de titulo moderados, propios de un informe (no de tesis).
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\small\itshape}{\thesubsubsection.}{0.5em}{}
+
+% Encabezado simple: linea superior, materia arriba a la derecha.
+\setlength{\headheight}{14.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\materia}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+
+% hyperref va al final: parchea comandos de otros paquetes.
+\usepackage{hyperref}
+
+% Para los metadatos del PDF, \estudiante{Nombre} se expande a texto plano.
+% Debe declararse ANTES de \hypersetup, que es donde se expande \estudiantes.
+\pdfstringdefDisableCommands{\renewcommand{\estudiante}[1]{#1; }}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  pdftitle={\titulo},
+  pdfauthor={\estudiantes},
+  pdfsubject={\materia}
+}
