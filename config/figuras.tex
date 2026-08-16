@@ -1,0 +1,29 @@
+% config/figuras.tex
+% Estilo estándar de figuras. Requiere que el paquete caption ya esté
+% cargado: lo carga config/tablas.tex, que se \input antes que este archivo
+% desde preambulo.tex. Para reusar la plantilla no hace falta tocarlo.
+%
+% Formato APA: el caption va DEBAJO de la figura (al revés que en tablas),
+% en cuerpo chico y a un solo espacio — con \doublespacing un pie de figura
+% de dos líneas queda desarmado.
+\captionsetup[figure]{
+  position=bottom,
+  labelfont=bf,
+  font={small,stretch=1},
+  skip=6pt
+}
+
+% Figura centrada con caption y etiqueta, para no repetir el andamiaje en
+% cada capítulo. Uso:
+%   \figura[0.7]{nombre-archivo}{Texto del pie}{fig:etiqueta}
+% El ancho es opcional y va como fracción de \textwidth (0.8 por defecto).
+% El archivo se busca en figures/ (ver \graphicspath en preambulo.tex) y se
+% escribe sin extensión.
+\newcommand{\figura}[4][0.8]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=#1\textwidth]{#2}
+    \caption{#3}
+    \label{#4}
+  \end{figure}%
+}

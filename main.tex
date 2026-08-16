@@ -1,4 +1,4 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[12pt,letterpaper]{article}
 
 % metadata va PRIMERO: el preambulo usa \materia, \titulo y \estudiantes.
 \input{config/metadata}
@@ -8,10 +8,15 @@
 
 \input{caratula}
 
+% El indice usa la misma fuente que la caratula (ver \fuenteCaratula en
+% config/estilos.tex). El grupo mantiene el cambio local al indice.
+\begingroup
+\fuenteCaratulaDefault
 \tableofcontents
+\endgroup
 \newpage
 
-\onehalfspacing
+\doublespacing
 
 \input{chapters/01-introduccion/01-introduccion}
 \input{chapters/02-objetivos/02-objetivos}
@@ -20,6 +25,6 @@
 \input{chapters/05-desarrollo/05-desarrollo}
 \input{chapters/06-conclusiones/06-conclusiones}
 
-\printbibliography
+\printbibliography[title={Bibliografía}]
 
 \end{document}

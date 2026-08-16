@@ -66,11 +66,18 @@ Objetivos de la organización:
   - Para agregar un capítulo nuevo: crear `chapters/NN-nombre/` con su
     organizador `NN-nombre.tex` y añadir `\input{chapters/NN-nombre/NN-nombre}`
     en `main.tex`.
-- **`config/estilos.tex`** — fuente de la carátula (`\fuenteCaratula`) y la
-  maquinaria que arma la lista de estudiantes de largo variable. No hace
-  falta tocarlo al reusar la plantilla.
+- **`config/estilos.tex`** — color y grosores de la regla del encabezado
+  (`\cafeOscuro` y `\grosorRegla*`), espaciado global de listas (`\setlist`),
+  fuente de la carátula (`\fuenteCaratula`) y la maquinaria que arma la lista
+  de estudiantes de largo variable. No hace falta tocarlo al reusar la
+  plantilla.
+- **`config/figuras.tex`** — estilo de figuras: caption abajo, chico y a un
+  solo espacio, más la macro `\figura[ancho]{archivo}{pie}{etiqueta}` que
+  arma la figura centrada completa. Se `\input` **después** de
+  `config/tablas.tex`, que es quien carga el paquete `caption`.
 - **`figures/`** — recursos gráficos. `graphicspath` ya apunta aquí, así que
-  las imágenes se referencian solo por nombre de archivo, sin ruta.
+  las imágenes se referencian solo por nombre de archivo, sin ruta. Para
+  insertarlas, usar `\figura` (ver `config/figuras.tex`).
 - **`tables/`** — las tablas van en archivos separados, uno por tabla (p. ej.
   `tables/diagnostico.tex`), con el `\begin{table}...\end{table}` completo
   (caption arriba, label, y el entorno `tablaEstandar` en vez de `tabular`

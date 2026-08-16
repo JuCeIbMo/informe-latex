@@ -8,21 +8,34 @@
 
 % --- Tipografia ---------------------------------------------------------
 % Cuerpo y matematicas en Times (mathptmx: texto + math consistentes).
-% La sans (usada solo por la caratula, ver \fuenteCaratula en
-% config/estilos.tex) es TeX Gyre Heros, equivalente a Helvetica.
+% NO cargar lmodern: su negrita es LMRomanDemi, mas estrecha que la cmbx
+% (Bold Extended) clasica de LaTeX que usa la caratula. Ver \fuenteCaratula
+% en config/estilos.tex.
 \usepackage{mathptmx}
 \usepackage{tgheros}
 \renewcommand{\ttdefault}{cmtt}
 
+% Microtipografia: protrusion y expansion. Empareja el gris del parrafo y
+% reduce los renglones sueltos, que con \doublespacing se notan mas.
+% Va despues de las fuentes para que lea las metricas ya seleccionadas.
+\usepackage{microtype}
+% Margen extra de estiramiento por parrafo: con doble espacio y Times, evita
+% los "Overfull \hbox" en parrafos con palabras largas o URLs.
+\setlength{\emergencystretch}{1em}
+
 \usepackage[spanish,es-noshorthands]{babel}
 \usepackage{csquotes}
+\setlength{\parindent}{1.27cm}
 \usepackage{geometry}
-\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=3cm}
+\geometry{left=2.54cm,right=2.54cm,top=2.54cm,bottom=2.54cm}
 \usepackage{graphicx}
+\usepackage{xcolor}
 \usepackage{float}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage{setspace}
+\usepackage{tocloft}
+\usepackage{enumitem}
 \usepackage[
   style=apa,
   sortcites=true,
@@ -32,21 +45,42 @@
 
 \input{config/estilos}
 \input{config/tablas}
+% figuras va DESPUES de tablas: usa \captionsetup, y quien carga el paquete
+% caption es config/tablas.tex.
+\input{config/figuras}
 
 \graphicspath{{figures/}}
 \addbibresource{referencias.bib}
 
-% Tamanos de titulo moderados, propios de un informe (no de tesis).
-\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.6em}{}
+% Titulos al tamano del cuerpo (12pt): se distinguen por peso/estilo, no
+% por tamano, para que no se vean desproporcionados frente al texto.
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection.}{0.6em}{}
 \titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection.}{0.6em}{}
-\titleformat{\subsubsection}{\normalfont\small\itshape}{\thesubsubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
 
-% Encabezado simple: linea superior, materia arriba a la derecha.
-\setlength{\headheight}{14.5pt}
+% Nivel 3 sangrado a media sangria de parrafo: los niveles 1 y 2 quedan al
+% margen y el 3 se distingue de un vistazo, sin llegar a alinearse con el
+% texto. Los espacios vertical antes/despues son los que article trae por
+% defecto para subsubsection; la version con * evita que el parrafo
+% siguiente al titulo lleve sangria.
+\titlespacing*{\subsubsection}{0.5\parindent}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+% Encabezado: materia arriba a la derecha y, debajo, una regla doble en
+% cafe oscuro (\cafeOscuro, definido en config/estilos.tex): una linea
+% gruesa arriba y una delgada debajo, separadas por un hueco fino.
+\setlength{\headheight}{16pt}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[R]{\materia}
-\renewcommand{\headrulewidth}{0.4pt}
+% \headrulewidth queda en 0pt: la regla la dibuja \headrule a mano. Un
+% valor distinto de cero no cambia nada, pero fancyhdr lo consulta para
+% decidir si hay regla, asi que se deja como grosor nominal.
+\renewcommand{\headrulewidth}{\grosorReglaGruesa}
+\renewcommand{\headrule}{%
+  \color{cafeOscuro}%
+  \hrule height \grosorReglaGruesa
+  \vskip \separacionReglas
+  \hrule height \grosorReglaFina}
 \renewcommand{\footrulewidth}{0pt}
 \fancyfoot[C]{\thepage}
 

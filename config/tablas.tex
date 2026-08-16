@@ -8,7 +8,9 @@
 \usepackage{array}
 \usepackage{caption}
 
-\captionsetup[table]{position=top, labelfont=bf, skip=6pt}
+% stretch=1: el caption a un solo espacio aunque el cuerpo vaya con
+% \doublespacing (ver main.tex), que si no lo parte en renglones sueltos.
+\captionsetup[table]{position=top, labelfont=bf, font={stretch=1}, skip=6pt}
 
 % Texto en negrita para una celda de encabezado.
 \newcommand{\encabezadoTabla}[1]{\bfseries #1}

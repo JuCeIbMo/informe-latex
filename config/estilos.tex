@@ -2,11 +2,51 @@
 % Estilos y utilidades transversales. No hace falta tocar este archivo al
 % reusar la plantilla.
 
+% --- Color y reglas del encabezado --------------------------------------
+% Cafe tierra muy oscuro para la regla del encabezado (ver \headrule en
+% preambulo.tex). Cambiar el color o los grosores = cambiar solo esto.
+\definecolor{cafeOscuro}{HTML}{2E1B0E}
+\newcommand{\grosorReglaGruesa}{1.4pt}
+\newcommand{\grosorReglaFina}{0.4pt}
+\newcommand{\separacionReglas}{1.5pt}
+
+% --- Listas ---------------------------------------------------------------
+% Con \doublespacing (ver main.tex) las listas de article quedan
+% desparramadas: cada item hereda el interlineado del cuerpo y encima suma
+% los espacios propios del entorno. Se anulan los espacios verticales entre
+% items y se deja solo una separacion chica antes y despues de la lista.
+% \setlist sin argumento opcional aplica a itemize, enumerate y description.
+\setlist{
+  topsep=0.4\baselineskip,
+  partopsep=0pt,
+  itemsep=0pt,
+  parsep=0pt,
+  leftmargin=*,
+  labelindent=\parindent
+}
+
 % --- Fuente de la caratula ---------------------------------------------
 % El cuerpo del documento va en Times (definido en preambulo.tex). La
-% caratula usa una sans (TeX Gyre Heros) para contrastar. Cambiar la
-% fuente de la caratula = cambiar solo esta macro.
-\newcommand{\fuenteCaratula}{\sffamily}
+% caratula va en Computer Modern, la fuente por defecto de LaTeX, tal cual
+% se ve en un documento sin paquetes de fuentes: familia cmr con encoding
+% OT1 (con T1 la negrita se sustituye y pierde la cmbx Bold Extended).
+% Cambiar la fuente de la caratula = cambiar solo esta macro.
+% \bfdefault vuelve a bx porque mathptmx lo deja en b (Times no tiene bold
+% extended) y con b la negrita saldria cmb, mas estrecha que la cmbx clasica.
+% Se usa dentro del \begingroup de caratula.tex, asi que el cambio es local.
+\newcommand{\fuenteCaratula}{%
+  \renewcommand{\bfdefault}{bx}%
+  \fontencoding{OT1}\fontfamily{cmr}\selectfont}
+
+% Variante para bloques que internamente llaman a \normalfont (el indice,
+% por ejemplo): cambiar solo la fuente actual no alcanza porque \normalfont
+% vuelve a los defaults (Times/T1). Aca se cambian los defaults mismos, asi
+% que debe usarse dentro de un \begingroup...\endgroup.
+\newcommand{\fuenteCaratulaDefault}{%
+  \renewcommand{\encodingdefault}{OT1}%
+  \renewcommand{\rmdefault}{cmr}%
+  \renewcommand{\familydefault}{\rmdefault}%
+  \fuenteCaratula}
 
 % --- Lista de estudiantes de largo variable ------------------------------
 % config/metadata.tex define \estudiantes como una secuencia de
@@ -54,5 +94,43 @@
   }%
   \estudiantes
   \filasTL
+}
+\makeatother
+
+% --- Indice --------------------------------------------------------------
+% Titulo del indice centrado, al tamano del cuerpo como el resto de los
+% titulos (ver \titleformat en preambulo.tex).
+\renewcommand{\cfttoctitlefont}{\hfill\normalfont\normalsize\bfseries}
+% El titulo tambien en mayusculas. \AtBeginDocument porque babel fija
+% \contentsname ("Indice") recien al empezar el documento.
+\AtBeginDocument{%
+  \let\ORIGcontentsname\contentsname
+  \renewcommand{\contentsname}{\MakeUppercase{\ORIGcontentsname}}}
+\renewcommand{\cftaftertoctitle}{\hfill}
+
+% Entradas de nivel 1 (section) sin relleno hasta el numero de pagina.
+% Los niveles inferiores usan una linea continua en vez de puntos.
+\renewcommand{\cftsecleader}{\cftdotfill{\cftnodots}}
+\renewcommand{\cftsubsecleader}{\normalfont\hrulefill}
+\renewcommand{\cftsubsubsecleader}{\normalfont\hrulefill}
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+
+% Entradas de nivel 1 en mayusculas SOLO en el indice: se parchea
+% \contentsline para envolver en \MakeUppercase el texto de las entradas
+% cuyo nivel es "section". Los titulos del cuerpo quedan intactos.
+% El parche va en \AtBeginDocument porque hyperref redefine \contentsline
+% al cargarse (despues de este archivo): si se parcheara aca, se perderia.
+\makeatletter
+\AtBeginDocument{%
+\let\ORIGcontentsline\contentsline
+\renewcommand{\contentsline}[4]{%
+  \def\@nivelToc{#1}\def\@nivelSec{section}%
+  \ifx\@nivelToc\@nivelSec
+    \ORIGcontentsline{#1}{\MakeUppercase{#2}}{#3}{#4}%
+  \else
+    \ORIGcontentsline{#1}{#2}{#3}{#4}%
+  \fi
+}%
 }
 \makeatother
