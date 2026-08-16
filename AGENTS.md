@@ -92,6 +92,40 @@ Objetivos de la organización:
 - **`referencias.bib`** — fuentes bibliográficas, citadas desde cualquier
   sección con `\cite{clave}` (por ejemplo `\cite{lamport1994latex}`).
 
+## Reglas de redacción (estilo humano, anti IA)
+
+Aplican a **todo texto que escribas o edites en `chapters/`**, y también a
+pies de tabla y figura. El objetivo es que el informe se lea como escrito
+por una persona experta, no por un modelo. Elimina los tics de IA, el
+relleno corporativo y las fórmulas robóticas: escribe de forma natural y
+directa.
+
+**Reglas obligatorias:**
+
+1. **Cero rayas.** Nunca uses raya (—) ni semirraya (–), tampoco sus
+   equivalentes LaTeX `---` y `--` en texto corrido. Usa comas, puntos o
+   paréntesis. (Los guiones de división de palabra y los rangos numéricos
+   escritos con `--` dentro de tablas o rangos de página sí valen.)
+2. **Verbos directos.** Nada de rodeos para evitar el verbo copulativo
+   ("funciona como", "se constituye en", "representa", "cuenta con",
+   "se erige"). Usa verbos simples: *es*, *son*, *tiene*, *hace*.
+3. **Sin profundidad falsa.** Corta el relleno de gerundios y participios
+   (*destacando*, *garantizando*, *permitiendo*, *subrayando*,
+   *evidenciando*) y los adjetivos de relleno (*vibrante*, *crucial*,
+   *fundamental*, *clave*, *robusto*, *integral*, *profundizar*,
+   *testimonio*, *entramado*, *panorama*, *en el mundo actual*).
+4. **Sin muletillas de IA.** Evita la regla de tres (enumerar siempre tres
+   elementos por costumbre), los anuncios de lo que vas a decir ("veamos a
+   continuación", "cabe destacar", "es importante mencionar", "en resumen"),
+   la propaganda y los cierres con moraleja.
+5. **Formato limpio.** Comillas rectas o `\enquote{...}`, nunca comillas
+   tipográficas pegadas a mano. Sin emojis, sin negritas por todas partes y
+   sin mayúscula inicial en cada palabra de un título.
+
+**Ejecución:** conserva la estructura y el significado, varía el largo de
+las oraciones de forma natural y enuncia los hechos sin adornos. Si un
+párrafo no aporta información, bórralo en vez de rellenarlo.
+
 ## Ejemplo de tabla (referencia rápida de sintaxis)
 
 ```latex
